@@ -8,6 +8,7 @@ class PlacePageHeaderBuilder {
                                              placePagePreviewData: data.previewData,
                                              objectType: data.objectType,
                                              isTempRelationTrack: data.trackData?.isTempRelationTrack ?? false,
+                                             trackSelectionCandidates: data.trackData?.trackSelectionCandidates ?? [],
                                              delegate: delegate,
                                              headerType: headerType)
 

@@ -2,10 +2,13 @@ protocol PlacePageHeaderPresenterProtocol: AnyObject {
   var objectType: PlacePageObjectType { get }
   var canEditTitle: Bool { get }
   var canShare: Bool { get }
+  var canSelectTrackCandidates: Bool { get }
+  var trackSelectionCandidates: [PlacePageTrackSelectionData] { get }
 
   func configure()
   func onClosePress()
   func onExpandPress()
+  func onSelectTrackCandidate(_ trackId: MWMTrackID)
   func onShareButtonPress(from sourceView: UIView)
   func onExportTrackButtonPress(_ type: FileType, from sourceView: UIView)
   func onCopy(_ content: String)
@@ -15,6 +18,7 @@ protocol PlacePageHeaderPresenterProtocol: AnyObject {
 protocol PlacePageHeaderViewControllerDelegate: AnyObject {
   func previewDidPressClose()
   func previewDidPressExpand()
+  func previewDidSelectTrackCandidate(_ trackId: MWMTrackID)
   func previewDidPressShare(from sourceView: UIView)
   func previewDidPressExportTrack(_ type: FileType, from sourceView: UIView)
   func previewDidCopy(_ content: String)
@@ -31,6 +35,7 @@ class PlacePageHeaderPresenter {
   private let placePagePreviewData: PlacePagePreviewData
   let objectType: PlacePageObjectType
   private let isTempRelationTrack: Bool
+  let trackSelectionCandidates: [PlacePageTrackSelectionData]
   private weak var delegate: PlacePageHeaderViewControllerDelegate?
   private let headerType: HeaderType
 
@@ -38,6 +43,7 @@ class PlacePageHeaderPresenter {
        placePagePreviewData: PlacePagePreviewData,
        objectType: PlacePageObjectType,
        isTempRelationTrack: Bool,
+       trackSelectionCandidates: [PlacePageTrackSelectionData],
        delegate: PlacePageHeaderViewControllerDelegate?,
        headerType: HeaderType) {
     self.view = view
@@ -45,6 +51,7 @@ class PlacePageHeaderPresenter {
     self.placePagePreviewData = placePagePreviewData
     self.objectType = objectType
     self.isTempRelationTrack = isTempRelationTrack
+    self.trackSelectionCandidates = trackSelectionCandidates
     self.headerType = headerType
   }
 }
@@ -52,6 +59,7 @@ class PlacePageHeaderPresenter {
 extension PlacePageHeaderPresenter: PlacePageHeaderPresenterProtocol {
   var canEditTitle: Bool { objectType == .bookmark || (objectType == .track && !isTempRelationTrack) }
   var canShare: Bool { canEditTitle }
+  var canSelectTrackCandidates: Bool { trackSelectionCandidates.count > 1 }
 
   func configure() {
     view?.setTitle(placePagePreviewData.title, secondaryTitle: placePagePreviewData.secondaryTitle)
@@ -64,6 +72,10 @@ extension PlacePageHeaderPresenter: PlacePageHeaderPresenterProtocol {
 
   func onExpandPress() {
     delegate?.previewDidPressExpand()
+  }
+
+  func onSelectTrackCandidate(_ trackId: MWMTrackID) {
+    delegate?.previewDidSelectTrackCandidate(trackId)
   }
 
   func onShareButtonPress(from sourceView: UIView) {
