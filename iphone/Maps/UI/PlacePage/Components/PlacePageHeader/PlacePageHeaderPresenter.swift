@@ -8,7 +8,7 @@ protocol PlacePageHeaderPresenterProtocol: AnyObject {
   func configure()
   func onClosePress()
   func onExpandPress()
-  func onSelectTrackCandidate(_ trackId: MWMTrackID)
+  func onSelectTrackCandidate(_ candidateIndex: UInt)
   func onShareButtonPress(from sourceView: UIView)
   func onExportTrackButtonPress(_ type: FileType, from sourceView: UIView)
   func onCopy(_ content: String)
@@ -18,7 +18,7 @@ protocol PlacePageHeaderPresenterProtocol: AnyObject {
 protocol PlacePageHeaderViewControllerDelegate: AnyObject {
   func previewDidPressClose()
   func previewDidPressExpand()
-  func previewDidSelectTrackCandidate(_ trackId: MWMTrackID)
+  func previewDidSelectTrackCandidate(_ candidateIndex: UInt)
   func previewDidPressShare(from sourceView: UIView)
   func previewDidPressExportTrack(_ type: FileType, from sourceView: UIView)
   func previewDidCopy(_ content: String)
@@ -74,8 +74,8 @@ extension PlacePageHeaderPresenter: PlacePageHeaderPresenterProtocol {
     delegate?.previewDidPressExpand()
   }
 
-  func onSelectTrackCandidate(_ trackId: MWMTrackID) {
-    delegate?.previewDidSelectTrackCandidate(trackId)
+  func onSelectTrackCandidate(_ candidateIndex: UInt) {
+    delegate?.previewDidSelectTrackCandidate(candidateIndex)
   }
 
   func onShareButtonPress(from sourceView: UIView) {

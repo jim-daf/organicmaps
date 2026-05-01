@@ -207,9 +207,9 @@ static Framework::ProductsPopupCloseReason ConvertProductPopupCloseReasonToCore(
   GetFramework().ShowTrack(trackId);
 }
 
-+ (void)selectTrackCandidate:(MWMTrackID)trackId
++ (void)selectTrackCandidate:(NSUInteger)candidateIndex
 {
-  GetFramework().SelectTrackCandidate(trackId);
+  GetFramework().SelectTrackCandidateAtIndex(static_cast<size_t>(candidateIndex));
 }
 
 + (void)updatePlacePageData

@@ -202,13 +202,13 @@ extension PlacePageHeaderViewController: PlacePageHeaderViewProtocol {
     let candidates = presenter?.trackSelectionCandidates ?? []
     guard !candidates.isEmpty else { return }
 
-    let popoverDataSource = candidates.map { candidate in
+    let popoverDataSource = candidates.enumerated().map { index, candidate in
       PopoverListSelectorViewController.RowViewModel(title: .string(candidate.title),
                                                      color: candidate.color,
                                                      isSelected: candidate.isSelected,
                                                      selectionHandler: { [weak self] in
                                                        self?.dismiss(animated: true, completion: { [weak self] in
-                                                         self?.presenter?.onSelectTrackCandidate(candidate.trackId)
+                                                         self?.presenter?.onSelectTrackCandidate(UInt(index))
                                                        })
                                                      })
     }
