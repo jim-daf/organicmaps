@@ -241,7 +241,7 @@ void Batcher::FinalizeBucket(ref_ptr<GraphicsContext> context, RenderState const
 
 void Batcher::Flush(ref_ptr<GraphicsContext> context)
 {
-  ASSERT(m_flushInterface != NULL, ());
+  ASSERT(m_flushInterface != nullptr, ());
   std::for_each(m_buckets.begin(), m_buckets.end(), [this, context](TBuckets::value_type & bucket)
   {
     ASSERT(bucket.second != nullptr, ());
