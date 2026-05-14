@@ -20,5 +20,9 @@ class UITableViewHeaderFooterViewRenderer {
     if let fontColor = style.fontColor {
       control.textLabel?.textColor = fontColor
     }
+    if let font = style.font {
+      control.textLabel?.font = font
+      control.textLabel?.adjustsFontForContentSizeCategory = style.isFontDynamic
+    }
   }
 }

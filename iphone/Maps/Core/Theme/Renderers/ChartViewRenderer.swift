@@ -16,6 +16,7 @@ private final class ChartViewRenderer {
     control.backgroundColor = style.backgroundColor
     control.textColor = style.fontColor!
     control.font = style.font!
+    control.isFontDynamic = style.isFontDynamic
     control.gridColor = style.gridColor!
     control.previewSelectorColor = style.previewSelectorColor!
     control.previewTintColor = style.previewTintColor!

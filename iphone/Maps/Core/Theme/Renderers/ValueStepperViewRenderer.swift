@@ -14,6 +14,7 @@ private final class ValueStepperViewRenderer {
     control.plusButton.coloring = style.coloring!
     control.minusButton.coloring = style.coloring!
     control.valueLabel.font = style.font
+    control.valueLabel.adjustsFontForContentSizeCategory = style.isFontDynamic
     control.valueLabel.textColor = style.fontColor
   }
 }

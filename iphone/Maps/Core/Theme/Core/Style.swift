@@ -14,8 +14,10 @@ class Style: ExpressibleByDictionaryLiteral {
 
     case font
     case fontColor
+    case isFontDynamic
     case fontDetailed
     case fontColorDetailed
+    case isFontDetailedDynamic
     case tintColor
     case tintColorDisabled
     case onTintColor
@@ -158,6 +160,11 @@ extension Style {
     set { params[.fontColor] = newValue }
   }
 
+  var isFontDynamic: Bool {
+    get { self[.isFontDynamic] as? Bool ?? true }
+    set { params[.isFontDynamic] = newValue }
+  }
+
   var fontDetailed: UIFont? {
     get { self[.fontDetailed] as? UIFont }
     set { params[.fontDetailed] = newValue }
@@ -166,6 +173,11 @@ extension Style {
   var fontColorDetailed: UIColor? {
     get { self[.fontColorDetailed] as? UIColor }
     set { params[.fontColorDetailed] = newValue }
+  }
+
+  var isFontDetailedDynamic: Bool {
+    get { self[.isFontDetailedDynamic] as? Bool ?? true }
+    set { params[.isFontDetailedDynamic] = newValue }
   }
 
   var tintColor: UIColor? {

@@ -30,6 +30,7 @@ class UITextFieldRenderer {
     }
     if let font = style.font {
       control.font = font
+      control.adjustsFontForContentSizeCategory = style.isFontDynamic
       placeholderAttributes[NSAttributedString.Key.font] = font
     }
     if let fontColor = style.fontColor {

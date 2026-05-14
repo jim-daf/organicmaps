@@ -1,4 +1,5 @@
 #import "MWMSearchSuggestionCell.h"
+#import "SwiftBridge.h"
 
 @interface MWMSearchSuggestionCell ()
 
@@ -17,12 +18,13 @@
 
 - (NSDictionary *)selectedTitleAttributes
 {
-  return @{NSForegroundColorAttributeName: [UIColor linkBlue], NSFontAttributeName: UIFont.bold16};
+  return @{NSForegroundColorAttributeName: [UIColor linkBlue], NSFontAttributeName: [UIFont bold16WithDynamicType:NO]};
 }
 
 - (NSDictionary *)unselectedTitleAttributes
 {
-  return @{NSForegroundColorAttributeName: [UIColor linkBlue], NSFontAttributeName: UIFont.regular16};
+  return
+      @{NSForegroundColorAttributeName: [UIColor linkBlue], NSFontAttributeName: [UIFont regular16WithDynamicType:YES]};
 }
 
 #pragma mark - Properties

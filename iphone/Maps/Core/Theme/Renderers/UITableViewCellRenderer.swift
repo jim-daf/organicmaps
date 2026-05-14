@@ -15,6 +15,7 @@ class UITableViewCellRenderer {
     if let label = control.textLabel {
       if let font = style.font {
         label.font = font
+        label.adjustsFontForContentSizeCategory = style.isFontDynamic
       }
       if let fontColor = style.fontColor {
         label.textColor = fontColor
@@ -23,6 +24,7 @@ class UITableViewCellRenderer {
     if let detailedLabel = control.detailTextLabel {
       if let fontDetailed = style.fontDetailed {
         detailedLabel.font = fontDetailed
+        detailedLabel.adjustsFontForContentSizeCategory = style.isFontDetailedDynamic
       }
       if let fontColorDetailed = style.fontColorDetailed {
         detailedLabel.textColor = fontColorDetailed

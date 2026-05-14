@@ -42,12 +42,18 @@
 
 - (NSDictionary *)selectedTitleAttributes
 {
-  return @{NSForegroundColorAttributeName: [UIColor blackPrimaryText], NSFontAttributeName: [UIFont bold17]};
+  return @{
+    NSForegroundColorAttributeName: [UIColor blackPrimaryText],
+    NSFontAttributeName: [UIFont bold17WithDynamicType:YES]
+  };
 }
 
 - (NSDictionary *)unselectedTitleAttributes
 {
-  return @{NSForegroundColorAttributeName: [UIColor blackPrimaryText], NSFontAttributeName: [UIFont regular17]};
+  return @{
+    NSForegroundColorAttributeName: [UIColor blackPrimaryText],
+    NSFontAttributeName: [UIFont regular17WithDynamicType:YES]
+  };
 }
 
 @end

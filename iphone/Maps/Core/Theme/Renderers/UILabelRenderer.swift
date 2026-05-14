@@ -36,6 +36,7 @@ class UILabelRenderer: UIViewRenderer {
     super.render(control, style: style)
     if let font = style.font {
       control.font = font
+      control.adjustsFontForContentSizeCategory = style.isFontDynamic
     }
     if let fontColor = style.fontColor {
       control.textColor = fontColor

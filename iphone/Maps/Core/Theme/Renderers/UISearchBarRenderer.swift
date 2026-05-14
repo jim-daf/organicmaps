@@ -49,6 +49,7 @@ class UISearchBarRenderer: UIViewRenderer {
     }
     if let font = style.font {
       searchTextField.font = font
+      searchTextField.adjustsFontForContentSizeCategory = style.isFontDynamic
     }
     if let fontColor = style.fontColor {
       searchTextField.textColor = fontColor

@@ -11,6 +11,7 @@ class BottomMenuLayerButtonRenderer {
   class func render(_ control: BottomMenuLayerButton, style: Style) {
     if let font = style.font {
       control.titleLabel.font = font
+      control.titleLabel.adjustsFontForContentSizeCategory = style.isFontDynamic
     }
 
     if let fontColor = style.fontColor {

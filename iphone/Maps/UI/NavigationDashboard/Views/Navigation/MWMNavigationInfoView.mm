@@ -260,11 +260,11 @@ BOOL defaultOrientation(CGSize const & size)
 
     NSDictionary * turnNumberAttributes = @{
       NSForegroundColorAttributeName: [UIColor whitePrimary],
-      NSFontAttributeName: IPAD ? [UIFont bold36] : [UIFont bold28]
+      NSFontAttributeName: IPAD ? [UIFont bold36WithDynamicType:YES] : [UIFont bold28WithDynamicType:YES]
     };
     NSDictionary * turnLegendAttributes = @{
       NSForegroundColorAttributeName: [UIColor whitePrimary],
-      NSFontAttributeName: IPAD ? [UIFont bold24] : [UIFont bold16]
+      NSFontAttributeName: IPAD ? [UIFont bold24WithDynamicType:YES] : [UIFont bold16WithDynamicType:YES]
     };
 
     NSMutableAttributedString * distance = [[NSMutableAttributedString alloc] initWithString:info.distanceToTurn

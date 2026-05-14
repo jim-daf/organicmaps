@@ -196,17 +196,23 @@ NSArray<MWMRouterTransitStepInfo *> * buildRouteTransitSteps(NSArray<MWMRoutePoi
 
 + (NSAttributedString *)estimateDot
 {
-  auto attributes =
-      @{NSForegroundColorAttributeName: [UIColor blackSecondaryText], NSFontAttributeName: [UIFont medium17]};
+  auto attributes = @{
+    NSForegroundColorAttributeName: [UIColor blackSecondaryText],
+    NSFontAttributeName: [UIFont medium17WithDynamicType:YES]
+  };
   return [[NSAttributedString alloc] initWithString:@" • " attributes:attributes];
 }
 
 - (NSAttributedString *)estimate
 {
-  NSDictionary * primaryAttributes =
-      @{NSForegroundColorAttributeName: [UIColor blackPrimaryText], NSFontAttributeName: [UIFont semibold17]};
-  NSDictionary * secondaryAttributes =
-      @{NSForegroundColorAttributeName: [UIColor blackSecondaryText], NSFontAttributeName: [UIFont medium17]};
+  NSDictionary * primaryAttributes = @{
+    NSForegroundColorAttributeName: [UIColor blackPrimaryText],
+    NSFontAttributeName: [UIFont semibold17WithDynamicType:YES]
+  };
+  NSDictionary * secondaryAttributes = @{
+    NSForegroundColorAttributeName: [UIColor blackSecondaryText],
+    NSFontAttributeName: [UIFont medium17WithDynamicType:YES]
+  };
 
   auto result = [[NSMutableAttributedString alloc] initWithString:@""];
   if (self.showEta)

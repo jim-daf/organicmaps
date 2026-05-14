@@ -12,6 +12,7 @@ class UIButtonRenderer {
     if let titleLabel = control.titleLabel {
       if let font = style.font {
         titleLabel.font = font
+        titleLabel.adjustsFontForContentSizeCategory = style.isFontDynamic
       }
     }
 

@@ -25,7 +25,7 @@ enum PlacePageStyleSheet: String, CaseIterable {
 }
 
 extension PlacePageStyleSheet: IStyleSheet {
-  func styleResolverFor(fonts: IFonts) -> Theme.StyleResolver {
+  var styleResolver: Theme.StyleResolver {
     switch self {
     case .ppTitlePopularView:
       return .add { s in
@@ -34,12 +34,14 @@ extension PlacePageStyleSheet: IStyleSheet {
       }
     case .ppActionBarTitle:
       return .add { s in
-        s.font = fonts.regular10
+        s.font = .regular10()
+        s.isFontDynamic = false
         s.fontColor = .blackSecondaryText
       }
     case .ppActionBarTitlePartner:
       return .add { s in
-        s.font = fonts.regular10
+        s.font = .regular10()
+        s.isFontDynamic = false
         s.fontColor = UIColor.whitePrimary
       }
     case .ppElevationProfileDescriptionCell:
@@ -51,7 +53,7 @@ extension PlacePageStyleSheet: IStyleSheet {
       return .add { s in
         s.backgroundColor = .blackSecondaryText
         s.fontColor = .whitePrimary
-        s.font = fonts.medium14
+        s.font = .medium14()
         s.textContainerInset = UIEdgeInsets(top: 4, left: 6, bottom: 4, right: 6)
       }
     case .ppRouteBasePreview:
@@ -70,7 +72,7 @@ extension PlacePageStyleSheet: IStyleSheet {
       }
     case .ppRatingSummaryView24:
       return .add { s in
-        s.font = fonts.bold16
+        s.font = .bold16()
         s.fontColorHighlighted = .ratingYellow
         s.fontColorDisabled = .blackDividers
         s.colors = [
@@ -92,7 +94,7 @@ extension PlacePageStyleSheet: IStyleSheet {
       }
     case .ppRatingSummaryView12:
       return .addFrom(Self.ppRatingSummaryView24) { s in
-        s.font = fonts.bold12
+        s.font = .bold12()
         s.images = [
           "ic_12px_rating_normal",
           "ic_12px_rating_horrible",
@@ -143,7 +145,8 @@ extension PlacePageStyleSheet: IStyleSheet {
       return .add { s in
         s.backgroundColor = .whitePrimary
         s.fontColor = .blackSecondaryText
-        s.font = fonts.regular12
+        s.font = .regular12(dynamic: false)
+        s.isFontDynamic = false
         s.gridColor = .blackDividers
         s.previewSelectorColor = .elevationPreviewSelector
         s.previewTintColor = .elevationPreviewTint
