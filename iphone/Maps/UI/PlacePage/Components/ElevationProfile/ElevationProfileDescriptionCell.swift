@@ -23,15 +23,16 @@ final class ElevationProfileDescriptionCell: UICollectionViewCell {
   }
 
   private func setupViews() {
-    valueLabel.font = .medium14()
-    valueLabel.styleName = "blackSecondaryText"
+    let shouldSupportDynamicFont = false
+    valueLabel.font = .medium14(dynamic: shouldSupportDynamicFont)
+    valueLabel.setFontStyle(.blackSecondary)
     valueLabel.numberOfLines = 1
     valueLabel.minimumScaleFactor = 0.1
     valueLabel.adjustsFontSizeToFitWidth = true
     valueLabel.allowsDefaultTighteningForTruncation = true
 
-    subtitleLabel.font = .regular10()
-    subtitleLabel.styleName = "blackSecondaryText"
+    subtitleLabel.font = .regular10(dynamic: shouldSupportDynamicFont)
+    subtitleLabel.setFontStyle(.blackSecondary)
     subtitleLabel.numberOfLines = 1
     subtitleLabel.minimumScaleFactor = 0.1
     subtitleLabel.adjustsFontSizeToFitWidth = true
