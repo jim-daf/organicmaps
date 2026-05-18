@@ -713,13 +713,20 @@ void RoutingManager::CreateRouteAltMarks(routing::RoutesResult const & result)
 
   GetPlatform().RunTask(Platform::Thread::Gui, [this, infos = std::move(infos)]()
   {
+    // Stagger balloons vertically on alternating sides of each route's midpoint so they
+    // don't overlap. The pivot stays on the route polyline; the tail points back to it.
+    // +y in drape vertex-normal space is downward, so (0, -N) lifts the body above the pivot.
+    float constexpr kAltMarkOffsetPx = 50.0f;
     auto es = m_bmManager->GetEditSession();
-    for (auto const & info : infos)
+    for (size_t i = 0; i < infos.size(); ++i)
     {
+      auto const & info = infos[i];
       auto mark = es.CreateUserMark<RouteAltMark>(info.m_pt);
       mark->SetEta(info.m_eta);
       mark->SetRouteIdx(info.m_idx);
       mark->SetIsActive(info.m_isActive);
+      float const sign = (i % 2 == 0) ? -1.0f : 1.0f;
+      mark->SetPixelOffset({0.0f, sign * kAltMarkOffsetPx});
     }
   });
 }
