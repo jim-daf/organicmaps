@@ -237,7 +237,8 @@ RelationTrackBuilder::RelationTrackBuilder(DataSource const & dataSource, Featur
   , m_infoGetter(infoGetter)
 {}
 
-std::optional<RelationTrackBuilder::Data> RelationTrackBuilder::Build()
+std::optional<RelationTrackBuilder::Data> RelationTrackBuilder::Build(
+    std::unordered_set<RelationID> * processedRelations)
 {
   df::RelationsDrawSettings sett;
   sett.Load();
@@ -253,8 +254,12 @@ std::optional<RelationTrackBuilder::Data> RelationTrackBuilder::Build()
     if (!sett.MatchHikingOrCycling(ft->ReadRelationType(relID)))
       continue;
 
+    RelationID const relationId(m_fid.m_mwmId, relID);
+    if (processedRelations != nullptr && !processedRelations->insert(relationId).second)
+      continue;
+
     auto const rel = ft->ReadRelation<feature::RouteRelation>(relID);
-    auto members = LoadMemberGeometries(rel, guard, RelationID(m_fid.m_mwmId, relID));
+    auto members = LoadMemberGeometries(rel, guard, relationId);
     if (members.empty())
       continue;
 
@@ -267,6 +272,7 @@ std::optional<RelationTrackBuilder::Data> RelationTrackBuilder::Build()
 
     Data data;
     data.m_lines = std::move(lines);
+    data.m_relationId = relationId;
     data.m_name = std::string(rel.GetDefaultName());
     data.m_color = rel.GetColor();
     return data;

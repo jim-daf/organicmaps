@@ -713,14 +713,15 @@ std::vector<Track::TrackSelectionInfo> Framework::FindRelationTracksInTapPositio
 
   std::vector<Track::TrackSelectionInfo> selectionCandidates;
   selectionCandidates.reserve(lineCandidates.size());
+  std::unordered_set<RelationTrackBuilder::RelationID> processedRelations;
 
   for (auto const & [dist, fid] : lineCandidates)
   {
     if (!fid.IsValid())
       continue;
 
-    RelationTrackBuilder builder(m_featuresFetcher.GetDataSource(), fid);
-    auto trackData = builder.Build();
+    RelationTrackBuilder builder(m_featuresFetcher.GetDataSource(), fid, m_infoGetter.get());
+    auto trackData = builder.Build(&processedRelations);
     if (!trackData)
       continue;
 
@@ -737,13 +738,13 @@ std::vector<Track::TrackSelectionInfo> Framework::FindRelationTracksInTapPositio
     layer.m_color.m_rgba = trackData->m_color.GetRGBA();
     kmlTrack.m_layers.push_back(layer);
 
-    auto const * track = bm.AddTempRelationTrack(fid, std::move(kmlTrack));
+    auto const * track = bm.AddTempRelationTrack(trackData->m_relationId, std::move(kmlTrack));
     CHECK(track, ());
 
     Track::TrackSelectionInfo trackSelInfo;
     track->UpdateSelectionInfo(mercator, trackSelInfo);
     trackSelInfo.m_source = Track::TrackSelectionInfo::Source::Relation;
-    trackSelInfo.m_featureId = fid;
+    trackSelInfo.m_featureId = trackData->m_relationId;
     ASSERT(trackSelInfo.IsValid(), ());
 
     selectionCandidates.push_back(trackSelInfo);
@@ -755,9 +756,6 @@ std::vector<Track::TrackSelectionInfo> Framework::FindRelationTracksInTapPositio
       return lhs.m_squareDist < rhs.m_squareDist;
     return lhs.m_featureId < rhs.m_featureId;
   });
-
-  if (!selectionCandidates.empty())
-    bm.SetCurrentRelationTrack(selectionCandidates.front().m_featureId);
 
   return selectionCandidates;
 }
@@ -910,16 +908,16 @@ void Framework::ShowTrack(kml::TrackId trackId)
 void Framework::SelectTrackCandidateAtIndex(size_t index)
 {
   CHECK(m_currentPlacePageInfo, ());
-  auto const candidates = m_currentPlacePageInfo->GetTrackCandidates();
+  auto const & candidates = m_currentPlacePageInfo->GetTrackCandidates();
   CHECK(index < candidates.size(), ());
   auto const & candidate = candidates[index];
   CHECK(candidate.IsValid(), ());
   auto & bm = GetBookmarkManager();
 
   BuildTrackPlacePage(candidate, m_currentPlacePageInfo.value());
-  m_currentPlacePageInfo->SetTrackCandidates(candidates);
   auto const trackId = m_currentPlacePageInfo->GetTrackId();
-  bm.UpdateElevationMyPosition(trackId);
+  if (trackId != kml::kTempRelationTrackId)
+    bm.UpdateElevationMyPosition(trackId);
   ActivateMapSelection();
 }
 
@@ -2399,6 +2397,8 @@ place_page::Info Framework::BuildPlacePageInfo(place_page::BuildInfo const & bui
     {
       // Known track: find the closest point to the track's bounding-rect center, no distance limit.
       auto const * track = GetBookmarkManager().GetTrack(buildInfo.m_trackId);
+      if (track == nullptr)
+        return outInfo;
       track->UpdateSelectionInfo(track->GetLimitRect().Center(), trackToSelect);
       ASSERT(trackToSelect.IsValid(), ());
       trackSelectionCandidates.push_back(trackToSelect);
@@ -2413,7 +2413,7 @@ place_page::Info Framework::BuildPlacePageInfo(place_page::BuildInfo const & bui
     if (trackToSelect.IsValid())
     {
       BuildTrackPlacePage(trackToSelect, outInfo);
-      outInfo.SetTrackCandidates(trackSelectionCandidates);
+      outInfo.SetTrackCandidates(std::move(trackSelectionCandidates));
       return outInfo;
     }
   }
@@ -2449,7 +2449,7 @@ place_page::Info Framework::BuildPlacePageInfo(place_page::BuildInfo const & bui
     {
       Track::TrackSelectionInfo trackToSelect;
       // Try building a route relation tracks from line candidates.
-      auto const trackSelectionCandidates = FindRelationTracksInTapPosition(tap.m_lineCandidates, buildInfo.m_mercator);
+      auto trackSelectionCandidates = FindRelationTracksInTapPosition(tap.m_lineCandidates, buildInfo.m_mercator);
       if (!trackSelectionCandidates.empty())
         trackToSelect = trackSelectionCandidates.front();
 

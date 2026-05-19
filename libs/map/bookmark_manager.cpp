@@ -932,8 +932,28 @@ void BookmarkManager::SetElevationActivePointChangedCallback(ElevationActivePoin
 Track::TrackSelectionInfo BookmarkManager::FindNearestTrack(m2::RectD const & touchRect,
                                                             TracksFilter const & tracksFilter) const
 {
-  auto const tracks = FindTracksInRect(touchRect, tracksFilter);
-  return tracks.empty() ? Track::TrackSelectionInfo{} : tracks.front();
+  CHECK_THREAD_CHECKER(m_threadChecker, ());
+  Track::TrackSelectionInfo selectionInfo;
+  auto const tapPoint = touchRect.Center();
+  selectionInfo.SetDistanceFilter(touchRect);
+
+  for (auto const & pair : m_categories)
+  {
+    auto const & category = *pair.second;
+    if (!category.IsVisible())
+      continue;
+
+    for (auto trackId : category.GetUserLines())
+    {
+      auto const track = GetTrack(trackId);
+      if (tracksFilter && !tracksFilter(track))
+        continue;
+
+      track->UpdateSelectionInfo(tapPoint, selectionInfo);
+    }
+  }
+
+  return selectionInfo;
 }
 
 std::vector<Track::TrackSelectionInfo> BookmarkManager::FindTracksInRect(m2::RectD const & touchRect,
